@@ -17,48 +17,49 @@ let freqReadings = [];
 
 const getNPIData = (db) => {
     const npiScore = Math.min(100, Math.max(0, Math.round(((db - 30) / 90) * 100)));
-    if (db < 55) return { category: 'Safe', color: 'bg-green-500', text: 'text-green-500', border: 'border-green-500', score: npiScore, desc: 'Perfect environment for rest and deep sleep.' };
-    if (db < 70) return { category: 'Moderate', color: 'bg-yellow-500', text: 'text-yellow-500', border: 'border-yellow-500', score: npiScore, desc: 'Acceptable for normal daytime activities and light work.' };
-    if (db < 85) return { category: 'Unhealthy', color: 'bg-orange-500', text: 'text-orange-500', border: 'border-orange-500', score: npiScore, desc: 'Prolonged exposure may cause stress and fatigue.' };
-    return { category: 'Dangerous', color: 'bg-red-600', text: 'text-red-600', border: 'border-red-600', score: npiScore, desc: 'High risk of hearing damage. Leave the area immediately!' };
+    if (db < 55) return { category: 'Safe', colorClass: 'text-emerald-600', borderClass: 'border-emerald-300', bgClass: 'bg-emerald-400', bgSoftClass: 'bg-emerald-50', score: npiScore, desc: 'Optimal environment for sustained focus and rest.' };
+    if (db < 70) return { category: 'Moderate', colorClass: 'text-amber-600', borderClass: 'border-amber-300', bgClass: 'bg-amber-400', bgSoftClass: 'bg-amber-50', score: npiScore, desc: 'Acceptable ambient noise for standard daytime activities.' };
+    if (db < 85) return { category: 'Unhealthy', colorClass: 'text-orange-600', borderClass: 'border-orange-300', bgClass: 'bg-orange-400', bgSoftClass: 'bg-orange-50', score: npiScore, desc: 'Elevated noise levels. Prolonged exposure causes fatigue.' };
+    return { category: 'Dangerous', colorClass: 'text-rose-600', borderClass: 'border-rose-300', bgClass: 'bg-rose-400', bgSoftClass: 'bg-rose-50', score: npiScore, desc: 'Hazardous noise levels detected. Protect hearing immediately.' };
 };
 
 const getDynamicContent = (category) => {
     switch (category) {
         case 'Safe': return {
-            health: [{ title: "Peace & Calm", desc: "Perfectly quiet. No negative impact on your ears or brain. Optimal for resting and rejuvenating." }],
-            precautions: "No special precautions needed. Enjoy the tranquility and go about your day without worry.",
-            dos: ["Enjoy the natural sounds and peaceful environment.", "Take advantage of this time for deep focus, studying, or meditation."],
-            donts: ["Don't unnecessarily increase volume levels or create disruptive noises.", "Try not to spoil this rare, quiet environment."]
+            health: [
+                { icon: 'moon', title: "Auditory Rest", desc: "No negative impact on auditory nerves. Ideal conditions for cognitive recovery." },
+                { icon: 'heart', title: "Low Stress", desc: "Maintains low cortisol levels and healthy blood pressure." },
+                { icon: 'brain', title: "Deep Focus", desc: "Zero auditory distraction, perfect for high-concentration tasks." }
+            ],
+            dos: ["Maintain this environment for deep work.", "Utilize this space for rest and recovery."],
+            donts: ["Introduce unnecessary background noise."]
         };
         case 'Moderate': return {
             health: [
-                { title: "Mild Fatigue", desc: "Fine for everyday tasks, but constant background noise can lead to slight mental exhaustion." },
-                { title: "Reduced Focus", desc: "If you're studying or working deeply, continuous noise might distract you and break your flow." }
+                { icon: 'battery-medium', title: "Mild Fatigue", desc: "Continuous exposure may lead to subtle cognitive load and distraction." },
+                { icon: 'activity', title: "Normal Response", desc: "Heart rate remains stable, but minor stress markers can rise." },
+                { icon: 'coffee', title: "Energy Drain", desc: "Extended periods in this noise level slowly deplete your mental energy." }
             ],
-            precautions: "If you need deep focus, consider taking short breaks in a quieter space or keeping doors closed.",
-            dos: ["Listen to light instrumental music to mask distracting background noises.", "Keep doors and windows closed if the noise is coming from outside."],
-            donts: ["Don't turn up the TV or speaker volume excessively to overpower the noise.", "Avoid working in this environment for several hours without taking a break."]
+            dos: ["Use sound dampening (closed windows, doors).", "Mask distracting sounds with low-level ambient audio if necessary."],
+            donts: ["Work continuously for 4+ hours without an auditory break."]
         };
         case 'Unhealthy': return {
             health: [
-                { title: "Stress & Hypertension", desc: "Constant exposure triggers stress hormones and can elevate blood pressure over time." },
-                { title: "Hearing Sensitivity Drop", desc: "Long exposure can tire out the tiny nerves in your ears, temporarily reducing sensitivity." },
-                { title: "Sleep Disturbance", desc: "Poor environment for sleep; it fragments rest cycles and will leave you feeling tired the next day." }
+                { icon: 'trending-up', title: "Elevated Stress", desc: "Triggers stress response, potentially elevating baseline blood pressure." },
+                { icon: 'ear-off', title: "Temporary Shift", desc: "Auditory sensitivity temporarily decreases after prolonged exposure." },
+                { icon: 'frown', title: "Mood Impact", desc: "Can lead to irritability and reduced patience levels." }
             ],
-            precautions: "Give your ears a break! It's not safe to stay in this environment for long periods without ear protection.",
-            dos: ["Use earplugs or noise-canceling headphones immediately.", "Take a 10-15 minute quiet break every single hour.", "Turn off or lower the volume of the noise source if possible."],
-            donts: ["Don't try to drown out the noise by blasting music through your earphones.", "Do not try to sleep in this environment; your brain won't fully rest."]
+            dos: ["Implement regular 15-minute breaks in quiet zones.", "Consider noise-canceling peripherals."],
+            donts: ["Attempt to mask the noise by raising headphone volumes.", "Sleep in this noisy environment."]
         };
         case 'Dangerous': return {
             health: [
-                { title: "Permanent Ear Damage", desc: "WARNING! This noise level can permanently damage your eardrums almost instantly." },
-                { title: "Severe Hearing Loss", desc: "Prolonged exposure without protection will lead to irreversible, permanent hearing loss." },
-                { title: "Extreme Physical Stress", desc: "High decibels directly spike heart rate, induce headaches, and trigger extreme physical stress." }
+                { icon: 'alert-triangle', title: "Permanent Damage", desc: "Immediate risk of acoustic trauma to the inner ear structures." },
+                { icon: 'zap', title: "Systemic Stress", desc: "Induces severe physiological stress responses and headaches." },
+                { icon: 'volume-x', title: "Tinnitus Risk", desc: "High likelihood of developing permanent ringing in the ears." }
             ],
-            precautions: "🚨 EMERGENCY: LEAVE THIS AREA IMMEDIATELY or wear heavy-duty ear protection. This zone is highly unsafe!",
-            dos: ["Wear heavy-duty ear protection (earmuffs + earplugs) immediately.", "Evacuate the noisy area as fast as possible and find a quiet zone.", "If this is your workplace, report the lack of safety gear to management immediately.", "Consult an ENT doctor right away if you experience ear pain or ringing (tinnitus)."],
-            donts: ["Do NOT stay here for more than 5-10 minutes without ear protection.", "Never ignore ringing in your ears (tinnitus)—it's the first sign of permanent damage.", "Under NO circumstances should you use earphones to listen to loud music here; it will cause double the damage!"]
+            dos: ["Evacuate the area immediately.", "Utilize industrial-grade ear protection if presence is mandatory.", "Consult a doctor if ear pain occurs."],
+            donts: ["Remain exposed for >10 minutes.", "Ignore ringing sensations (tinnitus).", "Use earphones to listen to music here."]
         };
         default: return getDynamicContent('Safe');
     }
@@ -75,68 +76,74 @@ function switchView(viewName) {
     navs.forEach(nav => {
         const el = document.getElementById('nav-' + nav);
         if (nav === viewName) {
-            el.className = 'transition-colors text-blue-600';
+            el.className = 'px-5 py-2.5 rounded-xl transition-all border-4 text-white chunky-btn kitchen-btn-primary';
         } else {
-            el.className = 'transition-colors text-slate-500 hover:text-slate-800';
+            el.className = 'px-5 py-2.5 rounded-xl transition-all border-4 border-transparent font-bold text-slate-500 hover:text-slate-900 hover:bg-stone-100';
         }
     });
 }
 
 function updateDashboardUI() {
     const dbCircle = document.getElementById('db-circle');
-    const npiBadgeContainer = document.getElementById('npi-badge-container');
+    const npiBadge = document.getElementById('npi-badge-container');
+    const npiDot = document.getElementById('npi-dot');
     const npiText = document.getElementById('npi-text');
     const statusDesc = document.getElementById('status-desc');
     const equivalentText = document.getElementById('status-equivalent');
-    const topGlow = document.getElementById('top-glow');
-
-    dbCircle.className = "w-56 h-56 rounded-full bg-white border-8 flex flex-col items-center justify-center shadow-lg transition-colors duration-500 relative z-10";
-    npiBadgeContainer.className = "px-6 py-2 rounded-full border bg-opacity-10 mb-8 transition-colors duration-300";
-    npiText.className = "font-bold uppercase tracking-wide";
-    topGlow.className = "absolute top-0 left-0 w-full h-2 transition-colors duration-500";
+    const pulseRing = document.getElementById('pulse-ring');
+    const restartLabel = document.getElementById('restart-label');
 
     if (!isMeasuring && averageDb === null) {
-        dbCircle.classList.add('border-slate-200');
-        npiBadgeContainer.classList.add('border-slate-200', 'bg-slate-200');
-        npiText.classList.add('text-slate-500');
-        topGlow.classList.add('bg-slate-200');
+        dbCircle.className = "w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-white border-[12px] border-stone-200 flex flex-col items-center justify-center chunky-circle relative z-10 cursor-pointer hover:scale-[1.02] group";
 
+        npiBadge.classList.add('hidden');
         document.getElementById('circle-content-standby').classList.remove('hidden');
         document.getElementById('circle-content-live').classList.add('hidden');
-        document.getElementById('pulse-ring').classList.add('hidden');
+        pulseRing.classList.add('hidden');
 
-        npiText.innerText = "NPI Scanner Ready";
-        statusDesc.innerText = "Press start below to analyze your environmental noise footprint.";
+        statusDesc.innerText = "The system is standing by. Tap the giant circle to capture and analyze the sound levels in your environment.";
         equivalentText.innerText = "---";
     } else {
         const npiInfo = getNPIData(currentDb);
 
-        dbCircle.classList.add(npiInfo.border);
-        npiBadgeContainer.classList.add(npiInfo.border, npiInfo.color);
-        npiText.classList.add(npiInfo.text);
-        topGlow.classList.add(npiInfo.color);
+        if (isMeasuring) {
+            dbCircle.className = `w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-white border-[12px] ${npiInfo.borderClass} flex flex-col items-center justify-center chunky-circle relative z-10`;
+
+            npiBadge.classList.remove('hidden');
+            npiBadge.className = `px-6 py-2.5 rounded-2xl border-4 transition-colors duration-300 flex items-center space-x-3 shadow-sm relative z-10 -mt-3 mb-8 ${npiInfo.borderClass} ${npiInfo.bgSoftClass}`;
+            npiDot.className = `w-3 h-3 rounded-full ${npiInfo.bgClass} animate-pulse`;
+            npiText.className = `text-sm font-black uppercase tracking-wider ${npiInfo.colorClass}`;
+            npiText.innerText = "Calculating...";
+
+            pulseRing.classList.remove('hidden');
+            pulseRing.className = `absolute inset-0 rounded-full animate-gentle-pulse ${npiInfo.bgClass}`;
+
+            document.getElementById('avg-label').classList.add('hidden');
+            restartLabel.classList.add('hidden');
+        } else {
+            dbCircle.className = `w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-white border-[12px] ${npiInfo.borderClass} flex flex-col items-center justify-center chunky-circle relative z-10 cursor-pointer hover:scale-[1.02] group`;
+
+            npiBadge.classList.remove('hidden');
+            npiBadge.className = `px-6 py-2.5 rounded-2xl border-4 transition-colors duration-300 flex items-center space-x-3 shadow-sm relative z-10 -mt-3 mb-8 ${npiInfo.borderClass} ${npiInfo.bgSoftClass}`;
+            npiDot.className = `w-3 h-3 rounded-full ${npiInfo.bgClass}`;
+            npiText.className = `text-sm font-black uppercase tracking-wider ${npiInfo.colorClass}`;
+            npiText.innerText = `NPI: ${npiInfo.score} (${npiInfo.category})`;
+
+            pulseRing.classList.add('hidden');
+            document.getElementById('avg-label').classList.remove('hidden');
+            restartLabel.classList.remove('hidden');
+        }
 
         document.getElementById('circle-content-standby').classList.add('hidden');
         document.getElementById('circle-content-live').classList.remove('hidden');
         document.getElementById('db-value').innerText = currentDb;
 
-        if (isMeasuring) {
-            document.getElementById('pulse-ring').classList.remove('hidden');
-            document.getElementById('pulse-ring').className = `absolute inset-0 rounded-full opacity-20 animate-ping ${npiInfo.color}`;
-            document.getElementById('avg-label').classList.add('hidden');
-            npiText.innerText = "Calculating...";
-        } else {
-            document.getElementById('pulse-ring').classList.add('hidden');
-            document.getElementById('avg-label').classList.remove('hidden');
-            npiText.innerText = `NPI: ${npiInfo.score} - ${npiInfo.category}`;
-        }
-
         statusDesc.innerText = npiInfo.desc;
 
-        let eqStr = 'Quiet Library';
+        let eqStr = 'Quiet Library / Whisper';
         if (currentDb >= 40) eqStr = 'Normal Conversation';
         if (currentDb >= 60) eqStr = 'City Traffic';
-        if (currentDb >= 80) eqStr = 'Factory Machine';
+        if (currentDb >= 80) eqStr = 'Industrial Machine';
         if (currentDb >= 100) eqStr = 'Siren / Loud Concert';
         equivalentText.innerText = eqStr;
     }
@@ -150,50 +157,37 @@ function populatePostMeasurementUI() {
     document.getElementById('stat-var').innerText = statsData.variance;
     document.getElementById('stat-freq').innerText = statsData.freq;
 
-    let freqType = 'mid-range sounds typically associated with human conversation or general city ambiance';
-    if (statsData.freq < 300) freqType = 'a low-frequency rumble like heavy traffic, AC units, or machinery';
-    else if (statsData.freq > 2000) freqType = 'high-pitched noises like sirens, alarms, or whistles';
+    let freqType = 'a balanced mid-range bandwidth typical of human conversation or standard city ambiance';
+    if (statsData.freq < 300) freqType = 'a low-frequency rumble, often indicative of heavy machinery, traffic, or HVAC systems';
+    else if (statsData.freq > 2000) freqType = 'a high-frequency spectrum, typical of alarms, sirens, or mechanical friction';
 
-    document.getElementById('stat-insight').innerHTML = `<strong>Analysis Insight:</strong> Noise levels fluctuated by ${statsData.variance} dB during the recording. An average pitch of ${statsData.freq} Hz indicates ${freqType}.`;
+    document.getElementById('stat-insight').innerHTML = `<strong>Data Insight:</strong> The audio signal fluctuated by ${statsData.variance} dB during the sampling window. The dominant pitch was detected at ${statsData.freq} Hz, indicating ${freqType}.`;
 
     const npiInfo = getNPIData(averageDb);
     const dynamicContent = getDynamicContent(npiInfo.category);
 
-    const healthGlow = document.getElementById('health-glow');
-    healthGlow.className = `absolute top-0 right-0 w-48 h-48 blur-3xl rounded-full opacity-20 ${npiInfo.color}`;
-
     const healthList = document.getElementById('health-list');
-    healthList.innerHTML = dynamicContent.health.map((impact, idx) => `
-        <div class="flex flex-col space-y-3 bg-white/5 p-6 rounded-2xl border border-white/10">
-            <div class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0">
-                <span class="text-base font-bold">${idx + 1}</span>
+    healthList.innerHTML = dynamicContent.health.map((impact) => `
+        <div class="chunky-card p-6 flex flex-col items-start hover:-translate-y-1">
+            <div class="w-14 h-14 rounded-[1.2rem] ${npiInfo.bgSoftClass} flex items-center justify-center mb-5 border-4 ${npiInfo.borderClass}">
+                <i data-lucide="${impact.icon}" class="w-7 h-7 ${npiInfo.colorClass}"></i>
             </div>
-            <div>
-                <h4 class="font-bold mb-2 text-lg ${npiInfo.text}">${impact.title}</h4>
-                <p class="text-sm text-slate-300 font-medium leading-relaxed">${impact.desc}</p>
-            </div>
+            <h4 class="font-black text-xl text-slate-900 mb-2">${impact.title}</h4>
+            <p class="text-base font-bold text-slate-600 leading-relaxed">${impact.desc}</p>
         </div>
     `).join('');
 
-    const precBox = document.getElementById('precautions-box');
-    precBox.className = `w-full rounded-3xl border p-6 md:p-8 flex items-center space-x-4 shadow-sm ${npiInfo.category === 'Dangerous' ? 'bg-red-50 border-red-200 text-red-900' : 'bg-slate-50 border-slate-200 text-slate-800'}`;
-    document.getElementById('precautions-text').innerText = dynamicContent.precautions;
-
-    document.getElementById('dos-list').innerHTML = dynamicContent.dos.map(doItem => `
-        <li class="flex items-start space-x-3 bg-green-50/50 p-3 rounded-xl border border-green-100">
-            <div class="w-6 h-6 rounded-full bg-green-200 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <i data-lucide="check-circle" class="w-3.5 h-3.5 text-green-700"></i>
-            </div>
-            <p class="text-slate-700 font-medium text-sm leading-relaxed">${doItem}</p>
+    document.getElementById('dos-list').innerHTML = dynamicContent.dos.map(item => `
+        <li class="flex items-start bg-white border-4 border-emerald-100 p-5 rounded-2xl shadow-sm">
+            <i data-lucide="check-circle" class="w-6 h-6 text-emerald-600 mr-4 flex-shrink-0"></i>
+            <span class="text-base font-black text-slate-700 leading-relaxed">${item}</span>
         </li>
     `).join('');
 
-    document.getElementById('donts-list').innerHTML = dynamicContent.donts.map(dontItem => `
-        <li class="flex items-start space-x-3 bg-red-50/50 p-3 rounded-xl border border-red-100">
-            <div class="w-6 h-6 rounded-full bg-red-200 flex items-center justify-center flex-shrink-0 mt-0.5">
-                <i data-lucide="x-circle" class="w-3.5 h-3.5 text-red-700"></i>
-            </div>
-            <p class="text-slate-700 font-medium text-sm leading-relaxed">${dontItem}</p>
+    document.getElementById('donts-list').innerHTML = dynamicContent.donts.map(item => `
+        <li class="flex items-start bg-white border-4 border-rose-100 p-5 rounded-2xl shadow-sm">
+            <i data-lucide="x-circle" class="w-6 h-6 text-rose-600 mr-4 flex-shrink-0"></i>
+            <span class="text-base font-black text-slate-700 leading-relaxed">${item}</span>
         </li>
     `).join('');
 
@@ -205,7 +199,6 @@ async function startMeasurement() {
         document.getElementById('permission-error').classList.add('hidden');
 
         const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-
         const AudioContext = window.AudioContext || window.webkitAudioContext;
         audioContext = new AudioContext();
         analyser = audioContext.createAnalyser();
@@ -221,7 +214,6 @@ async function startMeasurement() {
         dbReadings = [];
         freqReadings = [];
 
-        document.getElementById('ui-start').classList.add('hidden');
         document.getElementById('ui-progress').classList.remove('hidden');
         document.getElementById('pre-measurement-info').classList.add('hidden');
         document.getElementById('post-measurement-info').classList.add('hidden');
@@ -230,18 +222,16 @@ async function startMeasurement() {
 
         timerInterval = setInterval(() => {
             timeLeft--;
-            document.getElementById('time-left').innerText = timeLeft + 's remaining';
+            document.getElementById('time-left').innerText = timeLeft + 's';
             document.getElementById('progress-bar').style.width = ((10 - timeLeft) * 10) + '%';
 
-            if (timeLeft <= 0) {
-                stopMeasurement();
-            }
+            if (timeLeft <= 0) stopMeasurement();
         }, 1000);
 
         processAudio();
 
     } catch (err) {
-        console.error(err);
+        console.error("Mic error:", err);
         document.getElementById('permission-error').classList.remove('hidden');
     }
 }
@@ -253,17 +243,14 @@ function processAudio() {
     analyser.getFloatTimeDomainData(dataArray);
 
     let sumSquares = 0.0;
-    for (let i = 0; i < dataArray.length; i++) {
-        sumSquares += dataArray[i] * dataArray[i];
-    }
+    for (let i = 0; i < dataArray.length; i++) sumSquares += dataArray[i] * dataArray[i];
     const rms = Math.sqrt(sumSquares / dataArray.length);
 
     const bufferLength = analyser.frequencyBinCount;
     const freqDataArray = new Uint8Array(bufferLength);
     analyser.getByteFrequencyData(freqDataArray);
 
-    let peakVal = 0;
-    let peakIndex = 0;
+    let peakVal = 0, peakIndex = 0;
     for (let i = 0; i < bufferLength; i++) {
         if (freqDataArray[i] > peakVal) {
             peakVal = freqDataArray[i];
@@ -282,7 +269,6 @@ function processAudio() {
     dbReadings.push(currentDb);
 
     updateDashboardUI();
-
     animationFrameId = requestAnimationFrame(processAudio);
 }
 
@@ -294,42 +280,28 @@ function stopMeasurement() {
     if (mediaStreamSource) mediaStreamSource.disconnect();
     if (audioContext && audioContext.state !== 'closed') audioContext.close();
 
-    document.getElementById('ui-start').classList.remove('hidden');
     document.getElementById('ui-progress').classList.add('hidden');
     document.getElementById('progress-bar').style.width = '0%';
-    document.getElementById('time-left').innerText = '10s remaining';
+    document.getElementById('time-left').innerText = '10s';
 
     if (dbReadings.length > 0) {
-        const sum = dbReadings.reduce((a, b) => a + b, 0);
-        averageDb = Math.round(sum / dbReadings.length);
+        averageDb = Math.round(dbReadings.reduce((a, b) => a + b, 0) / dbReadings.length);
         currentDb = averageDb;
 
         const maxDb = Math.max(...dbReadings);
         const minDb = Math.min(...dbReadings);
+        const avgFreq = freqReadings.length > 0 ? Math.round(freqReadings.reduce((a, b) => a + b, 0) / freqReadings.length) : 0;
 
-        let avgFreq = 0;
-        if (freqReadings.length > 0) {
-            avgFreq = Math.round(freqReadings.reduce((a, b) => a + b, 0) / freqReadings.length);
-        }
-
-        statsData = {
-            min: minDb,
-            max: maxDb,
-            freq: avgFreq,
-            variance: maxDb - minDb
-        };
-
+        statsData = { min: minDb, max: maxDb, freq: avgFreq, variance: maxDb - minDb };
         const npiInfo = getNPIData(averageDb);
 
-        const newReading = {
+        historyData.unshift({
             id: Date.now(),
             time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             db: averageDb,
             npi: npiInfo
-        };
-
-        historyData.unshift(newReading);
-        if (historyData.length > 10) historyData.pop();
+        });
+        if (historyData.length > 15) historyData.pop();
 
         populatePostMeasurementUI();
         updateDashboardUI();
@@ -354,22 +326,20 @@ function renderHistory() {
         btnClear.classList.remove('hidden');
 
         listState.innerHTML = historyData.map(item => `
-            <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:border-blue-300 transition-colors">
-                <div class="flex items-center space-x-4">
-                    <div class="w-16 h-16 rounded-full flex items-center justify-center border-4 ${item.npi.border} bg-slate-50">
-                        <span class="text-xl font-black text-slate-800">${item.db}</span>
+            <div class="chunky-card p-6 flex items-center justify-between hover:-translate-y-1">
+                <div class="flex items-center space-x-6">
+                    <div class="w-16 h-16 rounded-[1.2rem] border-4 ${item.npi.borderClass} ${item.npi.bgSoftClass} flex items-center justify-center">
+                        <span class="text-2xl font-black text-slate-800">${item.db}</span>
                     </div>
                     <div>
-                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold text-white mb-1 ${item.npi.color}">
-                            ${item.npi.category} (NPI: ${item.npi.score})
-                        </span>
-                        <div class="flex items-center text-sm font-semibold text-slate-500">
-                            <i data-lucide="clock" class="w-4 h-4 mr-1"></i> ${item.time}
+                        <div class="flex items-center space-x-3 mb-1">
+                            <span class="text-base font-black uppercase tracking-wider ${item.npi.colorClass}">${item.npi.category}</span>
+                            <span class="text-xs font-black text-slate-500 bg-slate-100 border-2 border-slate-200 px-2 py-0.5 rounded-lg">NPI: ${item.npi.score}</span>
+                        </div>
+                        <div class="flex items-center text-sm font-bold text-slate-400">
+                            <i data-lucide="clock" class="w-4 h-4 mr-1.5"></i> ${item.time}
                         </div>
                     </div>
-                </div>
-                <div class="sm:text-right max-w-xs text-sm text-slate-600 font-medium">
-                    ${item.npi.desc}
                 </div>
             </div>
         `).join('');
@@ -377,10 +347,7 @@ function renderHistory() {
     }
 }
 
-function clearHistory() {
-    historyData = [];
-    renderHistory();
-}
+function clearHistory() { historyData = []; renderHistory(); }
 
 updateDashboardUI();
 renderHistory();

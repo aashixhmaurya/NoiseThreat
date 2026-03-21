@@ -1,33 +1,144 @@
-.custom-scrollbar::-webkit-scrollbar {
-    width: 6px;
+body {
+    font-family: 'FF Comma Trial', 'FF Comma', 'Patrick Hand', sans-serif;
+    background-color: #f3e8d6;
+    background-image: radial-gradient(#e5d5ba 3px, transparent 3px);
+    background-size: 36px 36px;
+    font-size: 1.15rem;
+    letter-spacing: 0.05em;
+    word-spacing: 0.1em;
+    line-height: 1.8;
 }
 
-.custom-scrollbar::-webkit-scrollbar-track {
-    background: #f8fafc;
-    border-radius: 4px;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.font-black,
+.chunky-btn,
+nav,
+.tracking-widest,
+th,
+#db-value {
+    font-family: 'Nunito', sans-serif;
+    letter-spacing: normal;
+    word-spacing: normal;
+    line-height: 1.4;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb {
-    background: #cbd5e1;
-    border-radius: 4px;
+::-webkit-scrollbar {
+    width: 12px;
 }
 
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-    background: #94a3b8;
+::-webkit-scrollbar-track {
+    background: transparent;
+    border-left: 2px solid #e5d5ba;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #c2b59f;
+    border-radius: 6px;
+    border: 2px solid #f3e8d6;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #a3957f;
 }
 
 .fade-in {
-    animation: fadeIn 0.5s ease-in forwards;
+    animation: fadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes fadeIn {
     from {
         opacity: 0;
-        transform: translateY(10px);
+        transform: translateY(15px);
     }
 
     to {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+@keyframes gentlePulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+        opacity: 0.15;
+    }
+
+    50% {
+        transform: scale(1.08);
+        opacity: 0.3;
+    }
+}
+
+.animate-gentle-pulse {
+    animation: gentlePulse 2s ease-in-out infinite;
+}
+
+@keyframes moveStripes {
+    0% {
+        background-position: 1rem 0;
+    }
+
+    100% {
+        background-position: 0 0;
+    }
+}
+
+.progress-stripes {
+    background-image: linear-gradient(45deg, rgba(255, 255, 255, 0.25) 25%, transparent 25%, transparent 50%, rgba(255, 255, 255, 0.25) 50%, rgba(255, 255, 255, 0.25) 75%, transparent 75%, transparent);
+    background-size: 1rem 1rem;
+    animation: moveStripes 1s linear infinite;
+}
+
+.chunky-card {
+    background-color: #ffffff;
+    border: 4px solid #d6d3d1;
+    border-radius: 2rem;
+    box-shadow: 6px 6px 0px #a8a29e;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.chunky-card-blue {
+    background-color: #4b6a94;
+    border: 4px solid #324a6d;
+    border-radius: 2rem;
+    box-shadow: 6px 6px 0px #233652;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.chunky-btn {
+    border: 3px solid;
+    border-bottom-width: 6px;
+    transition: all 0.1s;
+}
+
+.chunky-btn:active {
+    border-bottom-width: 3px;
+    transform: translateY(3px);
+}
+
+.kitchen-btn-primary {
+    background-color: #4b6a94;
+    color: white;
+    border-color: #324a6d;
+}
+
+.kitchen-btn-primary:hover {
+    background-color: #3e5a80;
+}
+
+.chunky-circle {
+    box-shadow: 8px 8px 0px rgba(168, 162, 158, 0.5);
+    transition: all 0.2s ease-out;
+}
+
+.chunky-circle:active {
+    transform: translate(4px, 4px) scale(0.96);
+    box-shadow: 4px 4px 0px rgba(168, 162, 158, 0.5);
 }

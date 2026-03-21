@@ -7,469 +7,473 @@
     <title>NoiseThreat Platform</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Patrick+Hand&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 
-<body class="min-h-screen bg-slate-50 text-slate-800 font-sans selection:bg-blue-200 pb-16">
+<body class="min-h-screen text-slate-800 selection:bg-blue-200 pb-20">
 
-    <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 shadow-sm">
-        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-            <div class="flex items-center space-x-2">
-                <div class="bg-blue-600 p-2 rounded-lg">
-                    <i data-lucide="activity" class="w-5 h-5 text-white"></i>
+    <div class="px-4 pt-4 relative z-50">
+        <nav
+            class="bg-white/95 backdrop-blur-md border-4 border-stone-300 rounded-[2rem] shadow-[0_6px_0_#a8a29e] max-w-6xl mx-auto px-6 h-20 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="bg-blue-100 p-2 rounded-xl border-2 border-blue-200">
+                    <i data-lucide="activity" class="w-6 h-6 text-[#4b6a94]"></i>
                 </div>
-                <span class="text-xl font-bold tracking-tight text-slate-900">NoiseThreat</span>
+                <span class="text-2xl font-black tracking-tight text-slate-900">NoiseThreat</span>
             </div>
-            <div class="flex items-center space-x-4 sm:space-x-6 text-sm font-semibold text-slate-500">
-                <button id="nav-dashboard" class="transition-colors text-blue-600"
+
+            <div class="flex items-center space-x-2 sm:space-x-4 text-sm font-bold text-slate-500">
+                <button id="nav-dashboard"
+                    class="px-5 py-2.5 rounded-xl transition-all border-4 text-white chunky-btn kitchen-btn-primary"
                     onclick="switchView('dashboard')">Dashboard</button>
-                <button id="nav-guidelines" class="transition-colors hover:text-slate-800"
+                <button id="nav-guidelines"
+                    class="px-5 py-2.5 rounded-xl transition-all border-4 border-transparent hover:text-slate-900 hover:bg-stone-100"
                     onclick="switchView('guidelines')">Guidelines</button>
-                <button id="nav-history" class="transition-colors hover:text-slate-800"
+                <button id="nav-history"
+                    class="px-5 py-2.5 rounded-xl transition-all border-4 border-transparent hover:text-slate-900 hover:bg-stone-100"
                     onclick="switchView('history')">History</button>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </div>
 
-    <main class="max-w-6xl mx-auto px-4 py-8">
+    <main class="max-w-6xl mx-auto px-4 py-10 md:py-12">
 
-        <div id="view-dashboard" class="fade-in block">
-            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                <div
-                    class="lg:col-span-2 bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 flex flex-col items-center justify-center relative overflow-hidden">
-                    <div id="top-glow"
-                        class="absolute top-0 left-0 w-full h-2 bg-slate-200 transition-colors duration-500"></div>
+        <div id="view-dashboard" class="fade-in block space-y-10">
 
-                    <div class="text-center space-y-2 mb-8 mt-4">
-                        <h2 class="text-2xl font-bold text-slate-900">Environmental Noise Monitor</h2>
+            <div class="max-w-4xl mx-auto space-y-6 lg:space-y-8">
+
+                <div class="chunky-card p-8 sm:p-10 flex flex-col items-center justify-center relative overflow-hidden">
+
+                    <div class="text-center space-y-2 mb-10 relative z-10 bg-white/80 rounded-2xl px-6 py-2">
+                        <h2 class="text-3xl font-black text-slate-900 tracking-tight">Environmental Noise Monitor</h2>
+                        <p class="text-slate-500 font-bold">Capture and analyze your sound environment.</p>
                     </div>
 
-                    <div class="relative w-64 h-64 flex items-center justify-center mb-8">
-                        <div id="pulse-ring" class="absolute inset-0 rounded-full opacity-20 animate-ping hidden"></div>
+                    <div class="relative w-80 h-80 sm:w-96 sm:h-96 flex items-center justify-center mb-10">
+                        <div id="pulse-ring" class="absolute inset-0 rounded-full animate-gentle-pulse hidden"></div>
 
-                        <div id="db-circle"
-                            class="w-56 h-56 rounded-full bg-white border-8 border-slate-200 flex flex-col items-center justify-center shadow-lg transition-colors duration-500 relative z-10">
-                            <div id="circle-content-standby" class="flex flex-col items-center">
-                                <span class="text-6xl font-black text-slate-300 tracking-tighter">--</span>
-                                <span class="text-lg font-bold text-slate-400 uppercase tracking-widest mt-1">dB</span>
+                        <div id="db-circle" onclick="if(!isMeasuring) startMeasurement()"
+                            class="w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-white border-[12px] border-stone-200 flex flex-col items-center justify-center chunky-circle relative z-10 cursor-pointer hover:scale-[1.02] group">
+
+                            <div id="circle-content-standby"
+                                class="flex flex-col items-center text-slate-400 transition-colors duration-300 group-hover:text-[#4b6a94]">
+                                <div
+                                    class="w-20 h-20 rounded-[2rem] bg-slate-50 border-4 border-stone-200 flex items-center justify-center mb-4 group-hover:bg-blue-50 group-hover:border-blue-200 transition-colors duration-300">
+                                    <i data-lucide="mic"
+                                        class="w-10 h-10 text-slate-400 group-hover:text-[#4b6a94] transition-colors duration-300"></i>
+                                </div>
+                                <span class="text-lg font-black uppercase tracking-widest">Tap to Measure</span>
                             </div>
-                            <div id="circle-content-live" class="flex flex-col items-center hidden">
+
+                            <div id="circle-content-live"
+                                class="flex flex-col items-center hidden relative w-full h-full justify-center">
                                 <span id="db-value"
-                                    class="text-6xl font-black text-slate-900 tracking-tighter">30</span>
-                                <span class="text-lg font-bold text-slate-500 uppercase tracking-widest mt-1">dB</span>
+                                    class="text-8xl sm:text-9xl font-black text-slate-900 tracking-tighter">30</span>
+                                <span class="text-xl font-black text-slate-400 uppercase tracking-widest mt-1">dB</span>
+
                                 <span id="avg-label"
-                                    class="absolute bottom-6 text-xs font-semibold bg-slate-100 text-slate-600 px-3 py-1 rounded-full hidden">
-                                    Average Result
+                                    class="absolute bottom-8 text-sm font-black text-slate-600 bg-stone-100 border-2 border-stone-200 px-4 py-1.5 rounded-full hidden">
+                                    Final Average
+                                </span>
+
+                                <span id="restart-label"
+                                    class="absolute bottom-4 text-xs font-black text-[#4b6a94] uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300 hidden">
+                                    Tap to Restart
                                 </span>
                             </div>
                         </div>
                     </div>
 
                     <div id="npi-badge-container"
-                        class="px-6 py-2 rounded-full border border-slate-200 bg-slate-200 bg-opacity-10 mb-8 transition-colors duration-300">
-                        <div class="flex items-center space-x-2">
-                            <i data-lucide="shield-alert" id="npi-icon" class="w-5 h-5 text-slate-500"></i>
-                            <span id="npi-text" class="font-bold uppercase tracking-wide text-slate-500">
-                                Standby
-                            </span>
-                        </div>
+                        class="px-6 py-2.5 rounded-2xl border-4 border-stone-200 bg-stone-50 -mt-3 mb-8 transition-colors duration-300 flex items-center space-x-3 relative z-10 hidden">
+                        <div id="npi-dot" class="w-3 h-3 rounded-full bg-slate-400"></div>
+                        <span id="npi-text" class="text-sm font-black uppercase tracking-wider text-slate-500">
+                            Calculating...
+                        </span>
                     </div>
 
                     <div id="permission-error"
-                        class="w-full bg-red-50 text-red-600 p-4 rounded-xl items-start space-x-3 mb-4 hidden">
-                        <i data-lucide="alert-triangle" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
-                        <p class="text-sm font-medium">Microphone access denied. Please allow microphone permissions in
-                            your browser.</p>
+                        class="w-full bg-rose-50 border-4 border-rose-200 text-rose-700 p-5 rounded-3xl items-start space-x-3 mb-6 hidden relative z-10">
+                        <i data-lucide="alert-octagon" class="w-6 h-6 flex-shrink-0 mt-0.5"></i>
+                        <p class="text-base font-bold">Microphone access denied. Please grant permissions to monitor
+                            noise.</p>
                     </div>
 
-                    <div class="w-full max-w-sm flex flex-col items-center mb-4">
-                        <div id="ui-start" class="w-full">
-                            <button onclick="startMeasurement()"
-                                class="w-full py-4 bg-slate-900 hover:bg-slate-800 text-white rounded-xl font-bold shadow-md flex items-center justify-center space-x-2 transition-all active:scale-95">
-                                <i data-lucide="mic" class="w-5 h-5"></i>
-                                <span>Start 10s Measurement</span>
-                            </button>
-                            <p class="text-slate-500 font-medium text-sm mt-4 text-center">
-                                Record 10 seconds of audio to analyze the noise levels around you.
-                            </p>
-                        </div>
-
-                        <div id="ui-progress" class="w-full space-y-4 hidden">
-                            <div class="flex justify-between items-center text-sm font-semibold text-slate-600">
-                                <span class="flex items-center"><i data-lucide="activity"
-                                        class="w-4 h-4 mr-1 animate-pulse"></i> Recording in progress...</span>
-                                <span id="time-left">10s remaining</span>
+                    <div class="w-full max-w-sm flex flex-col items-center relative z-10">
+                        <div id="ui-progress"
+                            class="w-full space-y-4 hidden bg-white p-6 rounded-[2rem] border-4 border-stone-200 shadow-[4px_4px_0_#a8a29e]">
+                            <div class="flex justify-between items-center text-base font-black text-slate-700">
+                                <span class="flex items-center text-[#4b6a94]">
+                                    <i data-lucide="activity" class="w-5 h-5 mr-2 animate-pulse"></i> Recording...
+                                </span>
+                                <span id="time-left"
+                                    class="text-slate-500 bg-stone-100 px-3 py-1 rounded-xl border-2 border-stone-200">10s</span>
                             </div>
-                            <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden">
+                            <div
+                                class="w-full h-5 bg-stone-100 border-2 border-stone-300 rounded-full overflow-hidden p-0.5">
                                 <div id="progress-bar"
-                                    class="h-full bg-blue-600 transition-all duration-1000 ease-linear"
+                                    class="h-full bg-[#4b6a94] rounded-full progress-stripes transition-all duration-1000 ease-linear"
                                     style="width: 0%"></div>
                             </div>
                             <button onclick="stopMeasurement()"
-                                class="w-full py-3 bg-red-100 hover:bg-red-200 text-red-700 rounded-xl font-bold flex items-center justify-center space-x-2 transition-all">
-                                <i data-lucide="stop-circle" class="w-5 h-5"></i>
-                                <span>Stop Early</span>
+                                class="w-full py-3 mt-2 bg-white border-stone-300 text-slate-600 text-base font-black rounded-xl chunky-btn hover:bg-rose-50 hover:text-rose-600 hover:border-rose-300">
+                                Cancel
                             </button>
                         </div>
                     </div>
                 </div>
 
-                <div class="space-y-6">
-                    <div class="bg-slate-900 rounded-2xl p-6 text-white shadow-sm border border-slate-800">
-                        <h3 class="text-lg font-bold mb-2 flex items-center">
-                            <i data-lucide="info" class="w-5 h-5 mr-2 text-blue-400"></i>
-                            Current Status
+                <div class="chunky-card-blue p-6 sm:p-8 text-white relative overflow-hidden">
+                    <div
+                        class="absolute -top-10 -right-10 w-40 h-40 bg-white opacity-[0.05] rounded-full blur-xl pointer-events-none">
+                    </div>
+                    <div class="absolute bottom-4 right-6 opacity-10 pointer-events-none">
+                        <i data-lucide="waves" class="w-16 h-16 sm:w-20 sm:h-20"></i>
+                    </div>
+
+                    <div class="relative z-10">
+                        <h3 class="text-xl sm:text-2xl font-black mb-3 flex items-center text-blue-200">
+                            <i data-lucide="radar" class="w-6 h-6 mr-3"></i>
+                            Live Context
                         </h3>
-                        <p id="status-desc" class="text-slate-300 text-sm leading-relaxed mb-4 font-medium">
-                            Press start below to analyze your environmental noise footprint.
+                        <p id="status-desc" class="text-blue-50 text-base sm:text-lg leading-relaxed mb-6 font-bold">
+                            The system is standing by. Tap the giant circle to capture and analyze the sound levels in
+                            your environment.
                         </p>
-                        <div class="pt-4 border-t border-slate-700">
-                            <div class="flex justify-between items-center">
-                                <span class="text-sm text-slate-400 font-medium">Equivalent to:</span>
-                                <span id="status-equivalent" class="font-bold text-sm text-blue-200">---</span>
+
+                        <div class="pt-5 border-t-[3px] border-[#324a6d] flex items-end justify-between">
+                            <div>
+                                <span class="block text-sm text-blue-200 font-black uppercase tracking-wider mb-2">Sound
+                                    Equivalent</span>
+                                <span id="status-equivalent"
+                                    class="text-xl sm:text-2xl font-black text-white bg-[#324a6d] px-5 py-2 rounded-xl inline-block border-2 border-[#233652] shadow-sm">---</span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div id="pre-measurement-info"
-                class="mt-12 bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-8 border border-blue-100 text-center shadow-sm fade-in block">
-                <div class="inline-block p-3 bg-blue-100 rounded-full mb-4">
-                    <i data-lucide="zap" class="w-8 h-8 text-blue-600"></i>
+            <div id="pre-measurement-info" class="fade-in block mt-16">
+                <div class="text-center mb-10">
+                    <h3 class="text-3xl font-black text-slate-900">Why Measure Noise?</h3>
+                    <p class="text-slate-600 font-bold mt-2 text-lg">Invisible pollution affects your daily life more
+                        than you think.</p>
                 </div>
-                <h3 class="text-2xl font-extrabold text-blue-900 mb-2">Did You Know?</h3>
-                <p class="text-blue-700 mb-8 max-w-2xl mx-auto font-medium">Invisible noise can trigger stress and ruin
-                    your focus without you even realizing it. Take just 10 seconds to find out if your space is safe!
-                </p>
 
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
-                    <div class="bg-white/80 backdrop-blur p-6 rounded-2xl shadow-sm border border-white">
-                        <i data-lucide="ear" class="w-8 h-8 text-blue-500 mx-auto mb-3"></i>
-                        <h4 class="font-bold text-slate-800 mb-2">Silent Impact</h4>
-                        <p class="text-sm text-slate-600 font-medium">Constant low-level noise can entirely disrupt your
-                            natural sleep cycles.</p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+                    <div
+                        class="chunky-card p-6 sm:p-8 hover:-translate-y-2 hover:-rotate-2 transition-all cursor-default">
+                        <div
+                            class="w-14 h-14 bg-blue-100 border-4 border-blue-200 rounded-[1.5rem] flex items-center justify-center mb-5">
+                            <i data-lucide="moon" class="w-7 h-7 text-[#4b6a94]"></i>
+                        </div>
+                        <h4 class="font-black text-xl text-slate-800 mb-3">Sleep Disruption</h4>
+                        <p class="text-base text-slate-600 font-semibold leading-relaxed">Even low-level constant noise
+                            can fragment your sleep cycles, leaving you exhausted.</p>
                     </div>
-                    <div class="bg-white/80 backdrop-blur p-6 rounded-2xl shadow-sm border border-white">
-                        <i data-lucide="clock" class="w-8 h-8 text-indigo-500 mx-auto mb-3"></i>
-                        <h4 class="font-bold text-slate-800 mb-2">Just 10 Seconds</h4>
-                        <p class="text-sm text-slate-600 font-medium">Instantly check your surroundings' Noise Pollution
-                            Index (NPI) score.</p>
+                    <div
+                        class="chunky-card p-6 sm:p-8 hover:-translate-y-2 hover:rotate-1 transition-all cursor-default">
+                        <div
+                            class="w-14 h-14 bg-emerald-100 border-4 border-emerald-200 rounded-[1.5rem] flex items-center justify-center mb-5">
+                            <i data-lucide="brain-circuit" class="w-7 h-7 text-emerald-600"></i>
+                        </div>
+                        <h4 class="font-black text-xl text-slate-800 mb-3">Cognitive Stress</h4>
+                        <p class="text-base text-slate-600 font-semibold leading-relaxed">Background noise unconsciously
+                            triggers stress hormones, reducing focus and productivity.</p>
                     </div>
-                    <div class="bg-white/80 backdrop-blur p-6 rounded-2xl shadow-sm border border-white">
-                        <i data-lucide="shield" class="w-8 h-8 text-emerald-500 mx-auto mb-3"></i>
-                        <h4 class="font-bold text-slate-800 mb-2">Health First</h4>
-                        <p class="text-sm text-slate-600 font-medium">Analyze the data to know exactly when your ears
-                            need a break to recover.</p>
+                    <div
+                        class="chunky-card p-6 sm:p-8 hover:-translate-y-2 hover:rotate-2 transition-all cursor-default">
+                        <div
+                            class="w-14 h-14 bg-rose-100 border-4 border-rose-200 rounded-[1.5rem] flex items-center justify-center mb-5">
+                            <i data-lucide="ear" class="w-7 h-7 text-rose-600"></i>
+                        </div>
+                        <h4 class="font-black text-xl text-slate-800 mb-3">Hearing Health</h4>
+                        <p class="text-base text-slate-600 font-semibold leading-relaxed">Prolonged exposure to
+                            environments above 85 dB leads to irreversible hearing damage.</p>
                     </div>
                 </div>
             </div>
 
-            <div id="post-measurement-info" class="space-y-8 mt-12 fade-in hidden">
-                <div class="w-full p-8 bg-white rounded-3xl border border-slate-200 shadow-sm">
-                    <div class="flex items-center space-x-3 mb-8">
-                        <i data-lucide="activity" class="w-6 h-6 text-blue-600"></i>
-                        <h3 class="text-xl font-bold text-slate-800">In-Depth Analysis</h3>
+            <div id="post-measurement-info" class="space-y-12 mt-16 fade-in hidden">
+
+                <div class="chunky-card p-8 sm:p-10">
+                    <h3 class="text-2xl font-black text-slate-900 mb-8 flex items-center">
+                        <i data-lucide="bar-chart-3" class="w-8 h-8 text-[#4b6a94] mr-3"></i> Signal Analysis
+                    </h3>
+
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mb-8">
+                        <div
+                            class="bg-stone-50 p-6 rounded-[2rem] border-4 border-stone-200 flex flex-col justify-center items-center text-center">
+                            <span class="text-sm text-slate-500 font-black uppercase tracking-wider mb-2">Peak
+                                Level</span>
+                            <span class="text-4xl font-black text-slate-800"><span id="stat-max">0</span><span
+                                    class="text-lg font-bold text-slate-500 ml-1">dB</span></span>
+                        </div>
+                        <div
+                            class="bg-stone-50 p-6 rounded-[2rem] border-4 border-stone-200 flex flex-col justify-center items-center text-center">
+                            <span class="text-sm text-slate-500 font-black uppercase tracking-wider mb-2">Lowest
+                                Level</span>
+                            <span class="text-4xl font-black text-slate-800"><span id="stat-min">0</span><span
+                                    class="text-lg font-bold text-slate-500 ml-1">dB</span></span>
+                        </div>
+                        <div
+                            class="bg-stone-50 p-6 rounded-[2rem] border-4 border-stone-200 flex flex-col justify-center items-center text-center">
+                            <span
+                                class="text-sm text-slate-500 font-black uppercase tracking-wider mb-2">Variance</span>
+                            <span class="text-4xl font-black text-slate-800"><span id="stat-var">0</span><span
+                                    class="text-lg font-bold text-slate-500 ml-1">dB</span></span>
+                        </div>
+                        <div
+                            class="bg-stone-50 p-6 rounded-[2rem] border-4 border-stone-200 flex flex-col justify-center items-center text-center">
+                            <span class="text-sm text-slate-500 font-black uppercase tracking-wider mb-2">Main
+                                Pitch</span>
+                            <span class="text-4xl font-black text-slate-800"><span id="stat-freq">0</span><span
+                                    class="text-lg font-bold text-slate-500 ml-1">Hz</span></span>
+                        </div>
                     </div>
 
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                        <div
-                            class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col items-center text-center">
-                            <i data-lucide="arrow-up-right" class="w-6 h-6 text-red-500 mb-3"></i>
-                            <span class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Peak
-                                Noise</span>
-                            <span class="text-3xl font-black text-slate-800"><span id="stat-max">0</span><span
-                                    class="text-sm font-bold text-slate-500 ml-1">dB</span></span>
+                    <div class="p-6 bg-blue-50 rounded-2xl flex items-start space-x-4 border-4 border-blue-200">
+                        <i data-lucide="info" class="w-6 h-6 text-[#4b6a94] flex-shrink-0 mt-0.5"></i>
+                        <p id="stat-insight" class="text-base font-bold text-[#324a6d] leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div
+                        class="bg-white rounded-[2.5rem] border-4 border-emerald-200 shadow-[6px_6px_0_#a7f3d0] p-8 relative overflow-hidden">
+                        <div class="absolute -bottom-4 -right-4 opacity-10">
+                            <i data-lucide="check-circle" class="w-56 h-56 text-emerald-600"></i>
                         </div>
-                        <div
-                            class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col items-center text-center">
-                            <i data-lucide="arrow-down-right" class="w-6 h-6 text-green-500 mb-3"></i>
-                            <span class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Lowest
-                                Noise</span>
-                            <span class="text-3xl font-black text-slate-800"><span id="stat-min">0</span><span
-                                    class="text-sm font-bold text-slate-500 ml-1">dB</span></span>
-                        </div>
-                        <div
-                            class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col items-center text-center">
-                            <i data-lucide="waves" class="w-6 h-6 text-blue-500 mb-3"></i>
-                            <span
-                                class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Fluctuation</span>
-                            <span class="text-3xl font-black text-slate-800"><span id="stat-var">0</span><span
-                                    class="text-sm font-bold text-slate-500 ml-1">dB</span></span>
-                        </div>
-                        <div
-                            class="bg-slate-50 p-6 rounded-2xl border border-slate-100 flex flex-col items-center text-center">
-                            <i data-lucide="volume-2" class="w-6 h-6 text-purple-500 mb-3"></i>
-                            <span class="text-xs text-slate-500 font-bold uppercase tracking-wider mb-1">Dominant
-                                Pitch</span>
-                            <span class="text-3xl font-black text-slate-800"><span id="stat-freq">0</span><span
-                                    class="text-sm font-bold text-slate-500 ml-1">Hz</span></span>
-                        </div>
+                        <h4 class="text-2xl font-black text-slate-900 mb-8 flex items-center relative z-10">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-emerald-100 border-2 border-emerald-300 flex items-center justify-center mr-4">
+                                <i data-lucide="check" class="w-6 h-6 text-emerald-600"></i>
+                            </div>
+                            Protective Measures
+                        </h4>
+                        <ul id="dos-list" class="space-y-4 relative z-10">
+                        </ul>
                     </div>
 
                     <div
-                        class="mt-6 p-5 bg-blue-50 text-blue-900 rounded-2xl font-medium text-sm leading-relaxed border border-blue-100 flex items-start space-x-3">
-                        <i data-lucide="info" class="w-5 h-5 flex-shrink-0 mt-0.5 text-blue-600"></i>
-                        <p id="stat-insight"></p>
+                        class="bg-white rounded-[2.5rem] border-4 border-rose-200 shadow-[6px_6px_0_#fecdd3] p-8 relative overflow-hidden">
+                        <div class="absolute -bottom-4 -right-4 opacity-10">
+                            <i data-lucide="x-circle" class="w-56 h-56 text-rose-600"></i>
+                        </div>
+                        <h4 class="text-2xl font-black text-slate-900 mb-8 flex items-center relative z-10">
+                            <div
+                                class="w-10 h-10 rounded-xl bg-rose-100 border-2 border-rose-300 flex items-center justify-center mr-4">
+                                <i data-lucide="x" class="w-6 h-6 text-rose-600"></i>
+                            </div>
+                            Practices to Avoid
+                        </h4>
+                        <ul id="donts-list" class="space-y-4 relative z-10">
+                        </ul>
                     </div>
                 </div>
 
-                <div
-                    class="bg-slate-900 rounded-3xl p-8 shadow-sm text-white border border-slate-800 relative overflow-hidden">
-                    <div id="health-glow"
-                        class="absolute top-0 right-0 w-48 h-48 blur-3xl rounded-full opacity-20 bg-slate-500"></div>
-                    <h3 class="text-xl font-bold mb-8 flex items-center relative z-10">
-                        <i data-lucide="alert-triangle" id="health-icon" class="w-6 h-6 mr-3 text-slate-300"></i>
-                        Health Impacts of Noise
+                <div>
+                    <h3 class="text-3xl font-black text-slate-900 mb-8 flex items-center">
+                        <i data-lucide="heart-pulse" class="w-8 h-8 mr-3 text-rose-500"></i> Health Impact
                     </h3>
-                    <div id="health-list" class="grid grid-cols-1 md:grid-cols-3 gap-6 relative z-10">
-                    </div>
-                </div>
-
-                <div class="space-y-6">
-                    <div id="precautions-box"
-                        class="w-full rounded-3xl border p-6 md:p-8 flex items-center space-x-4 shadow-sm bg-slate-50 border-slate-200 text-slate-800">
-                        <i data-lucide="shield-alert" id="precautions-icon"
-                            class="w-8 h-8 flex-shrink-0 text-blue-500"></i>
-                        <div>
-                            <h3 class="text-lg font-black mb-1">Crucial Precautions</h3>
-                            <p id="precautions-text" class="font-medium text-sm md:text-base"></p>
-                        </div>
-                    </div>
-
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                        <div
-                            class="bg-white rounded-3xl border border-green-200 p-6 md:p-8 shadow-sm relative overflow-hidden">
-                            <div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
-                                <i data-lucide="check-circle" class="w-48 h-48 text-green-500"></i>
-                            </div>
-                            <h3 class="text-xl font-black text-slate-800 mb-6 flex items-center relative z-10">
-                                <i data-lucide="check-circle" class="w-6 h-6 mr-3 text-green-500"></i>
-                                Protective Measures (Do's)
-                            </h3>
-                            <ul id="dos-list" class="space-y-5 relative z-10">
-                            </ul>
-                        </div>
-
-                        <div
-                            class="bg-white rounded-3xl border border-red-200 p-6 md:p-8 shadow-sm relative overflow-hidden">
-                            <div class="absolute top-0 right-0 p-4 opacity-5 pointer-events-none">
-                                <i data-lucide="x-circle" class="w-48 h-48 text-red-500"></i>
-                            </div>
-                            <h3 class="text-xl font-black text-slate-800 mb-6 flex items-center relative z-10">
-                                <i data-lucide="x-circle" class="w-6 h-6 mr-3 text-red-500"></i>
-                                Harmful Practices (Don'ts)
-                            </h3>
-                            <ul id="donts-list" class="space-y-5 relative z-10">
-                            </ul>
-                        </div>
+                    <div id="health-list" class="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
                     </div>
                 </div>
             </div>
         </div>
 
-        <div id="view-guidelines" class="max-w-4xl mx-auto space-y-8 fade-in hidden">
-            <div class="text-center space-y-4 mb-10">
-                <h2 class="text-3xl font-extrabold text-slate-900">Standard Noise Guidelines</h2>
-                <p class="text-slate-600 font-medium">International and national limits for safe environmental sound
-                    levels.</p>
+        <div id="view-guidelines" class="max-w-4xl mx-auto space-y-16 fade-in hidden">
+            <div
+                class="text-center mb-12 bg-white/60 py-8 px-6 rounded-[3rem] border-4 border-stone-300 shadow-[6px_6px_0_#a8a29e]">
+                <h2 class="text-4xl font-black text-slate-900 mb-4">Standards & Methodology</h2>
+                <p class="text-slate-600 font-bold text-xl">Understand how we classify noise and the global standards we
+                    follow.</p>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
-                    <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center">
-                        <i data-lucide="wind" class="w-6 h-6 mr-3 text-blue-500"></i>
-                        WHO Guidelines
+            <div>
+                <h3 class="text-2xl font-black text-slate-900 mb-6 flex items-center">
+                    <i data-lucide="layers" class="w-8 h-8 mr-3 text-[#4b6a94]"></i>
+                    The NPI Categorization Scale
+                </h3>
+                <div class="chunky-card overflow-hidden !p-0">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-base text-left">
+                            <thead class="bg-stone-100 text-slate-700 border-b-4 border-stone-200">
+                                <tr>
+                                    <th class="px-8 py-5 font-black uppercase tracking-wider">Category</th>
+                                    <th class="px-8 py-5 font-black uppercase tracking-wider">Range</th>
+                                    <th class="px-8 py-5 font-black uppercase tracking-wider">Description</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y-4 divide-stone-100 font-semibold">
+                                <tr class="hover:bg-stone-50 transition-colors">
+                                    <td class="px-8 py-5 font-black text-emerald-600 text-lg">Safe</td>
+                                    <td class="px-8 py-5">0-55 dB</td>
+                                    <td class="px-8 py-5 text-slate-500">Optimal environment for rest and deep sleep.
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-stone-50 transition-colors">
+                                    <td class="px-8 py-5 font-black text-amber-500 text-lg">Moderate</td>
+                                    <td class="px-8 py-5">56-70 dB</td>
+                                    <td class="px-8 py-5 text-slate-500">Acceptable for normal daytime activities.</td>
+                                </tr>
+                                <tr class="hover:bg-stone-50 transition-colors">
+                                    <td class="px-8 py-5 font-black text-orange-500 text-lg">Unhealthy</td>
+                                    <td class="px-8 py-5">71-85 dB</td>
+                                    <td class="px-8 py-5 text-slate-500">Prolonged exposure causes stress and fatigue.
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-stone-50 transition-colors">
+                                    <td class="px-8 py-5 font-black text-rose-600 text-lg">Dangerous</td>
+                                    <td class="px-8 py-5">85+ dB</td>
+                                    <td class="px-8 py-5 text-slate-500">High risk of permanent hearing damage.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="chunky-card p-8">
+                    <h3 class="text-xl font-black text-slate-900 mb-8 flex items-center">
+                        <i data-lucide="globe" class="w-6 h-6 mr-3 text-blue-500"></i> WHO Guidelines
                     </h3>
                     <div class="space-y-6">
-                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-100">
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-sm font-medium text-slate-600">Residential Day Limit</span>
-                                <span class="font-black text-slate-800 bg-white px-2 py-1 rounded shadow-sm">55
+                        <div class="bg-stone-50 p-6 rounded-[2rem] border-4 border-stone-200">
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-base font-bold text-slate-600">Residential Day Limit</span>
+                                <span
+                                    class="font-black text-slate-800 bg-white px-4 py-1.5 rounded-xl border-2 border-stone-200">55
                                     dB</span>
                             </div>
-                            <div class="w-full bg-slate-200 rounded-full h-2 mb-4">
-                                <div class="bg-blue-500 h-2 rounded-full" style="width: 45%"></div>
+                            <div class="w-full bg-stone-200 rounded-full h-3 mb-6 border border-stone-300">
+                                <div class="bg-blue-500 h-full rounded-full" style="width: 45%"></div>
                             </div>
-                            <div class="flex justify-between items-center mb-2">
-                                <span class="text-sm font-medium text-slate-600">Residential Night Limit</span>
-                                <span class="font-black text-slate-800 bg-white px-2 py-1 rounded shadow-sm">45
+                            <div class="flex justify-between items-center mb-3">
+                                <span class="text-base font-bold text-slate-600">Residential Night Limit</span>
+                                <span
+                                    class="font-black text-slate-800 bg-white px-4 py-1.5 rounded-xl border-2 border-stone-200">45
                                     dB</span>
                             </div>
-                            <div class="w-full bg-slate-200 rounded-full h-2">
-                                <div class="bg-blue-500 h-2 rounded-full" style="width: 37.5%"></div>
+                            <div class="w-full bg-stone-200 rounded-full h-3 border border-stone-300">
+                                <div class="bg-blue-500 h-full rounded-full" style="width: 37.5%"></div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm">
-                    <h3 class="text-xl font-bold text-slate-800 mb-6 flex items-center">
-                        <i data-lucide="activity" class="w-6 h-6 mr-3 text-green-500"></i>
-                        CPCB (India) Limits
+                <div class="chunky-card p-8">
+                    <h3 class="text-xl font-black text-slate-900 mb-8 flex items-center">
+                        <i data-lucide="map-pin" class="w-6 h-6 mr-3 text-emerald-500"></i> CPCB (India) Limits
                     </h3>
-                    <div class="grid grid-cols-1 gap-4">
+                    <div class="space-y-6">
                         <div
-                            class="bg-green-50 p-4 rounded-xl border border-green-100 flex justify-between items-center">
+                            class="bg-emerald-50 p-6 rounded-[2rem] border-4 border-emerald-200 flex justify-between items-center">
                             <div>
-                                <span class="block text-xs text-green-700 font-black uppercase mb-1">Residential
-                                    Area</span>
-                                <span class="text-sm font-semibold text-green-900">Safe Living Zones</span>
+                                <span
+                                    class="block text-sm text-emerald-700 font-black uppercase tracking-wider mb-1">Residential</span>
+                                <span class="text-base font-bold text-emerald-900 opacity-80">Living Zones</span>
                             </div>
                             <div class="text-right">
-                                <span class="block text-sm font-black text-green-900">55 dB <span
-                                        class="text-xs opacity-70 font-semibold">(Day)</span></span>
-                                <span class="block text-sm font-black text-green-900">45 dB <span
-                                        class="text-xs opacity-70 font-semibold">(Night)</span></span>
+                                <span
+                                    class="block text-base font-black text-emerald-900 bg-white border-2 border-emerald-200 px-3 py-1 rounded-lg mb-2">55
+                                    dB <span class="text-xs font-bold opacity-70">(Day)</span></span>
+                                <span
+                                    class="block text-base font-black text-emerald-900 bg-white border-2 border-emerald-200 px-3 py-1 rounded-lg">45
+                                    dB <span class="text-xs font-bold opacity-70">(Night)</span></span>
                             </div>
                         </div>
                         <div
-                            class="bg-orange-50 p-4 rounded-xl border border-orange-100 flex justify-between items-center">
+                            class="bg-amber-50 p-6 rounded-[2rem] border-4 border-amber-200 flex justify-between items-center">
                             <div>
-                                <span class="block text-xs text-orange-700 font-black uppercase mb-1">Commercial
-                                    Area</span>
-                                <span class="text-sm font-semibold text-orange-900">Markets & Offices</span>
+                                <span
+                                    class="block text-sm text-amber-700 font-black uppercase tracking-wider mb-1">Commercial</span>
+                                <span class="text-base font-bold text-amber-900 opacity-80">Markets & Offices</span>
                             </div>
                             <div class="text-right">
-                                <span class="block text-sm font-black text-orange-900">65 dB <span
-                                        class="text-xs opacity-70 font-semibold">(Day)</span></span>
-                                <span class="block text-sm font-black text-orange-900">55 dB <span
-                                        class="text-xs opacity-70 font-semibold">(Night)</span></span>
+                                <span
+                                    class="block text-base font-black text-amber-900 bg-white border-2 border-amber-200 px-3 py-1 rounded-lg mb-2">65
+                                    dB <span class="text-xs font-bold opacity-70">(Day)</span></span>
+                                <span
+                                    class="block text-base font-black text-amber-900 bg-white border-2 border-amber-200 px-3 py-1 rounded-lg">55
+                                    dB <span class="text-xs font-bold opacity-70">(Night)</span></span>
                             </div>
                         </div>
                     </div>
                 </div>
             </div>
 
-            <div class="bg-slate-900 rounded-3xl p-8 shadow-sm text-white border border-slate-800 mt-8">
-                <h3 class="text-xl font-bold mb-6 flex items-center">
-                    <i data-lucide="info" class="w-6 h-6 mr-3 text-blue-400"></i>
-                    The Noise Pollution Index (NPI) Scale
+            <div class="chunky-card-blue p-10 text-white">
+                <h3 class="text-3xl font-black mb-10 flex items-center text-blue-200">
+                    <i data-lucide="calculator" class="w-8 h-8 mr-4"></i>
+                    Technical Methodology
                 </h3>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div class="bg-white/10 p-4 rounded-xl border border-white/5">
-                        <div class="flex items-center space-x-2 mb-2">
-                            <div class="w-3 h-3 rounded-full bg-green-500"></div><span class="font-bold">Safe (0-55
-                                dB)</span>
-                        </div>
-                        <p class="text-sm text-slate-300">Perfect environment for rest, deep sleep, and complete focus.
+                <div class="space-y-10">
+                    <div class="bg-[#3e5a80] p-8 rounded-[2rem] border-4 border-[#324a6d]">
+                        <h4 class="font-black text-2xl mb-4 text-white">1. Sound Energy to Decibels (dB)</h4>
+                        <p class="mb-6 text-blue-100 font-semibold text-base leading-relaxed">
+                            Audio data is captured using the browser's native Web Audio API. The raw microphone signal
+                            is processed via the Root Mean Square (RMS) algorithm to determine the sound's physical
+                            power. This is then mapped to a logarithmic decibel scale reflecting human hearing
+                            perception.
                         </p>
-                    </div>
-                    <div class="bg-white/10 p-4 rounded-xl border border-white/5">
-                        <div class="flex items-center space-x-2 mb-2">
-                            <div class="w-3 h-3 rounded-full bg-yellow-500"></div><span class="font-bold">Moderate
-                                (56-70 dB)</span>
-                        </div>
-                        <p class="text-sm text-slate-300">Acceptable for normal daytime activities, but may cause light
-                            fatigue over time.</p>
-                    </div>
-                    <div class="bg-white/10 p-4 rounded-xl border border-white/5">
-                        <div class="flex items-center space-x-2 mb-2">
-                            <div class="w-3 h-3 rounded-full bg-orange-500"></div><span class="font-bold">Unhealthy
-                                (71-85 dB)</span>
-                        </div>
-                        <p class="text-sm text-slate-300">Prolonged exposure causes stress, raises blood pressure, and
-                            hurts focus.</p>
-                    </div>
-                    <div class="bg-white/10 p-4 rounded-xl border border-white/5">
-                        <div class="flex items-center space-x-2 mb-2">
-                            <div class="w-3 h-3 rounded-full bg-red-500"></div><span class="font-bold">Dangerous (85+
-                                dB)</span>
-                        </div>
-                        <p class="text-sm text-slate-300">High risk of permanent hearing damage. Evacuate or use heavy
-                            ear protection.</p>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-3xl border border-slate-200 p-8 shadow-sm mt-8">
-                <h3 class="text-2xl font-extrabold text-slate-900 mb-6 flex items-center">
-                    <i data-lucide="calculator" class="w-7 h-7 mr-3 text-indigo-500"></i>
-                    The Science Behind NoiseThreat
-                </h3>
-
-                <div class="space-y-6">
-                    <div
-                        class="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-indigo-200 transition-colors">
-                        <h4 class="font-bold text-slate-800 mb-2 text-lg">1. Acoustic Energy to Decibels (dB)</h4>
-                        <p class="text-sm text-slate-600 mb-4 leading-relaxed font-medium">
-                            We capture raw audio data using the browser's native Web Audio API. The raw microphone
-                            signal is processed using the <strong>Root Mean Square (RMS)</strong> method to determine
-                            the sound's true acoustic power. Because human hearing is non-linear, we convert this power
-                            into a logarithmic decibel scale.
-                        </p>
-                        <div
-                            class="bg-slate-900 text-green-400 p-4 rounded-xl font-mono text-sm overflow-x-auto shadow-inner border border-slate-800">
-                            dB = 20 × log₁₀(RMS) + Calibration_Offset
-                        </div>
+                        <code
+                            class="block bg-[#233652] p-5 rounded-2xl text-emerald-400 font-mono text-base font-bold border-2 border-[#1a283d] shadow-inner">dB = 20 × log₁₀(RMS) + Calibration_Offset</code>
                     </div>
 
-                    <div
-                        class="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-indigo-200 transition-colors">
-                        <h4 class="font-bold text-slate-800 mb-2 text-lg">2. The Noise Pollution Index (NPI) Formula
-                        </h4>
-                        <p class="text-sm text-slate-600 mb-4 leading-relaxed font-medium">
-                            Decibels can be confusing to the general public. We developed the proprietary <strong>Noise
-                                Pollution Index (NPI)</strong> to translate complex acoustic data into a simple 0-100
-                            score. The formula mathematically maps the standard human hearing range—from a quiet whisper
-                            (30 dB) to the threshold of pain (120 dB)—into an easy-to-understand percentage.
+                    <div class="bg-[#3e5a80] p-8 rounded-[2rem] border-4 border-[#324a6d]">
+                        <h4 class="font-black text-2xl mb-4 text-white">2. Dominant Frequency & Pitch (Hz)</h4>
+                        <p class="mb-6 text-blue-100 font-semibold text-base leading-relaxed">
+                            The Fast Fourier Transform (FFT) algorithm slices the incoming signal into frequency bins,
+                            allowing the system to identify the dominant pitch. This distinguishes low-frequency rumbles
+                            (< 300Hz) from high-pitched alarms (> 2000Hz).
                         </p>
-                        <div
-                            class="bg-slate-900 text-blue-400 p-4 rounded-xl font-mono text-sm overflow-x-auto shadow-inner border border-slate-800">
-                            NPI = [ (Measured_dB - 30) / 90 ] × 100
-                        </div>
-                    </div>
-
-                    <div
-                        class="bg-slate-50 p-6 rounded-2xl border border-slate-100 hover:border-indigo-200 transition-colors">
-                        <h4 class="font-bold text-slate-800 mb-2 text-lg">3. Dominant Frequency & Pitch (Hz)</h4>
-                        <p class="text-sm text-slate-600 mb-4 leading-relaxed font-medium">
-                            To understand the <em>type</em> of noise, we utilize the <strong>Fast Fourier Transform
-                                (FFT)</strong> algorithm. FFT mathematically slices the incoming audio signal into
-                            thousands of frequency bins, allowing us to pinpoint the dominant pitch. This helps
-                            categorize if the threat is a low-frequency rumble (like machinery, &lt; 300Hz) or a
-                            high-pitched danger (like a siren, &gt; 2000Hz).
-                        </p>
-                        <div
-                            class="bg-slate-900 text-purple-400 p-4 rounded-xl font-mono text-sm overflow-x-auto shadow-inner border border-slate-800">
-                            Dominant_Hz = (Peak_Bin_Index / Total_Bins) × (Sample_Rate / 2)
-                        </div>
+                        <code
+                            class="block bg-[#233652] p-5 rounded-2xl text-purple-400 font-mono text-base font-bold border-2 border-[#1a283d] shadow-inner">Dominant_Hz = (Peak_Bin_Index / Total_Bins) × (Sample_Rate / 2)</code>
                     </div>
                 </div>
             </div>
         </div>
 
-        <div id="view-history" class="max-w-3xl mx-auto space-y-6 fade-in hidden">
-            <div class="flex justify-between items-center mb-8">
+        <div id="view-history" class="max-w-3xl mx-auto space-y-8 fade-in hidden">
+            <div
+                class="flex justify-between items-end mb-8 bg-white/60 py-6 px-8 rounded-[2rem] border-4 border-stone-300 shadow-[4px_4px_0_#a8a29e]">
                 <div>
-                    <h2 class="text-3xl font-extrabold text-slate-900">Measurement History</h2>
-                    <p class="text-slate-600 font-medium mt-1">Review your past environment analyses.</p>
+                    <h2 class="text-4xl font-black text-slate-900">Measurement Log</h2>
+                    <p class="text-slate-600 font-bold mt-2 text-lg">Recent analyses recorded during this session.</p>
                 </div>
                 <button id="btn-clear-history" onclick="clearHistory()"
-                    class="px-4 py-2 bg-red-50 text-red-600 hover:bg-red-100 rounded-lg font-bold text-sm transition-colors hidden">
-                    Clear History
+                    class="px-5 py-3 border-rose-300 text-rose-600 bg-white rounded-xl font-black text-sm chunky-btn hover:bg-rose-50 hover:text-rose-700 hidden">
+                    Clear Log
                 </button>
             </div>
 
             <div id="history-container">
-                <div id="history-empty" class="bg-white rounded-3xl border border-slate-200 p-12 text-center shadow-sm">
-                    <i data-lucide="bar-chart-2" class="w-16 h-16 text-slate-300 mx-auto mb-4"></i>
-                    <h3 class="text-xl font-bold text-slate-700 mb-2">No History Yet</h3>
-                    <p class="text-slate-500 font-medium">Run a 10-second measurement on the dashboard to start
-                        recording data here.</p>
+                <div id="history-empty" class="chunky-card p-16 text-center">
+                    <div
+                        class="w-24 h-24 bg-stone-100 border-4 border-stone-200 rounded-[2rem] flex items-center justify-center mx-auto mb-8">
+                        <i data-lucide="history" class="w-12 h-12 text-slate-400"></i>
+                    </div>
+                    <h3 class="text-3xl font-black text-slate-800 mb-4">No Records Found</h3>
+                    <p class="text-slate-500 font-bold mb-10 text-lg">Run a measurement on the dashboard to track your
+                        environment.</p>
                     <button onclick="switchView('dashboard')"
-                        class="mt-6 px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white rounded-xl font-bold transition-colors">
+                        class="px-8 py-4 chunky-btn kitchen-btn-primary rounded-2xl font-black text-lg">
                         Go to Dashboard
                     </button>
                 </div>
-                <div id="history-list" class="space-y-4 hidden"></div>
+                <div id="history-list" class="space-y-6 hidden"></div>
             </div>
         </div>
 
     </main>
 
     <div style="display: none;"
-        class="bg-green-500 text-green-500 border-green-500 bg-yellow-500 text-yellow-500 border-yellow-500 bg-orange-500 text-orange-500 border-orange-500 bg-red-600 text-red-600 border-red-600 border-slate-200 bg-slate-200 text-slate-500 animate-ping opacity-20 bg-red-50 border-red-200 text-red-900 bg-slate-50 border-slate-200 text-slate-800">
+        class="text-emerald-600 border-emerald-300 bg-emerald-400 bg-emerald-50 text-amber-600 border-amber-300 bg-amber-400 bg-amber-50 text-orange-600 border-orange-300 bg-orange-400 bg-orange-50 text-rose-600 border-rose-300 bg-rose-400 bg-rose-50 px-5 py-2.5 rounded-xl transition-all border-4 text-white chunky-btn kitchen-btn-primary border-transparent font-bold text-slate-500 hover:text-slate-900 hover:bg-stone-100 w-72 h-72 sm:w-80 sm:h-80 rounded-full bg-white border-[12px] border-stone-200 flex flex-col items-center justify-center chunky-circle relative z-10 cursor-pointer hover:scale-[1.02] group px-6 transition-colors duration-300 space-x-3 shadow-sm -mt-3 mb-8 w-3 h-3 animate-pulse text-sm font-black uppercase tracking-wider absolute inset-0 animate-gentle-pulse">
     </div>
 
     <script src="script.js"></script>
